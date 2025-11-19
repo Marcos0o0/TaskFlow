@@ -34,13 +34,23 @@ namespace TaskFlow.User_Controls
             // Evento para manejar cambios en checkbox de estado
             dataGridViewTareas.CellContentClick += DataGridViewTareas_CellContentClick;
 
-            // Cuando quieras cargar desde la BD, descomenta:
+            // Cargar tareas del usuario
             CargarTareas();
         }
 
         public void CargarTareas()
         {
-            ModernDataGridView.CargarTareasDesdeDB(dataGridViewTareas, connectionString);
+            // ✅ VALIDACIÓN: Verificar que haya usuario autenticado
+            if (!UserSession.IsLoggedIn)
+            {
+                MessageBox.Show("No hay sesión activa. Por favor, inicia sesión nuevamente.",
+                    "Error de Sesión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                dataGridViewTareas.Rows.Clear();
+                return;
+            }
+
+            // ✅ MODIFICADO: Pasar el IdUsuario al método de carga
+            ModernDataGridView.CargarTareasDesdeDB(dataGridViewTareas, connectionString, UserSession.IdUsuario);
         }
 
         private void DataGridViewTareas_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -65,16 +75,65 @@ namespace TaskFlow.User_Controls
                 else
                 {
                     // Click en la mitad derecha - ELIMINAR
-                    ModernDataGridView.EliminarTarea(idTarea, connectionString);
-                    CargarTareas(); // Recargar después de eliminar
+                    // ✅ SEGURIDAD: Verificar propiedad antes de eliminar
+                    if (VerificarPropiedadTarea(idTarea))
+                    {
+                        ModernDataGridView.EliminarTarea(idTarea, connectionString);
+                        CargarTareas(); // Recargar después de eliminar
+                    }
+                    else
+                    {
+                        MessageBox.Show("No tienes permisos para eliminar esta tarea.",
+                            "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
                 }
             }
         }
 
         private void EditarTarea(int idTarea)
         {
+            // ✅ SEGURIDAD: Verificar propiedad antes de editar
+            if (!VerificarPropiedadTarea(idTarea))
+            {
+                MessageBox.Show("No tienes permisos para editar esta tarea.",
+                    "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             MessageBox.Show($"Editar tarea ID: {idTarea}\n\nAquí abrirías tu formulario de edición",
                 "Editar Tarea", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        // ✅ NUEVO MÉTODO: Verificar que la tarea pertenece al usuario
+        private bool VerificarPropiedadTarea(int idTarea)
+        {
+            try
+            {
+                using (var conn = new System.Data.SqlClient.SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = @"
+                        SELECT COUNT(*) 
+                        FROM Tareas t
+                        INNER JOIN Proyectos p ON t.IdProyecto = p.IdProyecto
+                        WHERE t.IdTarea = @IdTarea AND p.IdUsuario = @IdUsuario";
+
+                    using (var cmd = new System.Data.SqlClient.SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@IdTarea", idTarea);
+                        cmd.Parameters.AddWithValue("@IdUsuario", UserSession.IdUsuario);
+
+                        int count = (int)cmd.ExecuteScalar();
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al verificar permisos: {ex.Message}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
         }
 
         private void DataGridViewTareas_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -88,6 +147,16 @@ namespace TaskFlow.User_Controls
                 dataGridViewTareas.CommitEdit(DataGridViewDataErrorContexts.Commit);
 
                 int idTarea = (int)dataGridViewTareas.Rows[e.RowIndex].Tag;
+
+                // ✅ SEGURIDAD: Verificar propiedad antes de actualizar
+                if (!VerificarPropiedadTarea(idTarea))
+                {
+                    MessageBox.Show("No tienes permisos para modificar esta tarea.",
+                        "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    CargarTareas(); // Recargar para revertir el cambio visual
+                    return;
+                }
+
                 bool completada = Convert.ToBoolean(dataGridViewTareas.Rows[e.RowIndex].Cells["Estado"].Value);
 
                 // Actualizar en la base de datos
@@ -105,11 +174,19 @@ namespace TaskFlow.User_Controls
 
         private void btnCrearTarea_Click(object sender, EventArgs e)
         {
-            
+
         }
 
         private void btnCrearTarea_Click_1(object sender, EventArgs e)
         {
+            // ✅ VALIDACIÓN: Verificar sesión activa
+            if (!UserSession.IsLoggedIn)
+            {
+                MessageBox.Show("No hay sesión activa. Por favor, inicia sesión nuevamente.",
+                    "Error de Sesión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             FormNuevaTarea formNueva = new FormNuevaTarea(connectionString);
 
             if (formNueva.ShowDialog() == DialogResult.OK)

@@ -32,8 +32,8 @@
             cuiLabel1 = new CuoreUI.Controls.cuiLabel();
             cuiLabel2 = new CuoreUI.Controls.cuiLabel();
             btnLogin = new CuoreUI.Controls.cuiButton();
-            cuiTextBox1 = new CuoreUI.Controls.cuiTextBox();
-            cuiTextBox2 = new CuoreUI.Controls.cuiTextBox();
+            TxtUsuario = new CuoreUI.Controls.cuiTextBox();
+            TxtContraseña = new CuoreUI.Controls.cuiTextBox();
             cuiLabel4 = new CuoreUI.Controls.cuiLabel();
             cuiLabel5 = new CuoreUI.Controls.cuiLabel();
             cuiLabel6 = new CuoreUI.Controls.cuiLabel();
@@ -108,63 +108,65 @@
             btnLogin.TextOffset = new Point(0, 0);
             btnLogin.Click += btnLogin_Click;
             // 
-            // cuiTextBox1
+            // TxtUsuario
             // 
-            cuiTextBox1.Anchor = AnchorStyles.None;
-            cuiTextBox1.BackgroundColor = Color.White;
-            cuiTextBox1.Content = "";
-            cuiTextBox1.FocusBackgroundColor = Color.White;
-            cuiTextBox1.FocusImageTint = Color.White;
-            cuiTextBox1.FocusOutlineColor = Color.FromArgb(255, 106, 0);
-            cuiTextBox1.Font = new Font("Microsoft Sans Serif", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cuiTextBox1.ForeColor = Color.Gray;
-            cuiTextBox1.Image = Properties.Resources.user;
-            cuiTextBox1.ImageExpand = new Point(1, 1);
-            cuiTextBox1.ImageOffset = new Point(0, 0);
-            cuiTextBox1.Location = new Point(387, 287);
-            cuiTextBox1.Margin = new Padding(4);
-            cuiTextBox1.Multiline = false;
-            cuiTextBox1.Name = "cuiTextBox1";
-            cuiTextBox1.NormalImageTint = Color.White;
-            cuiTextBox1.OutlineColor = Color.FromArgb(128, 128, 128, 128);
-            cuiTextBox1.Padding = new Padding(35, 12, 35, 0);
-            cuiTextBox1.PasswordChar = false;
-            cuiTextBox1.PlaceholderColor = SystemColors.ScrollBar;
-            cuiTextBox1.PlaceholderText = "Usuario";
-            cuiTextBox1.Rounding = new Padding(8);
-            cuiTextBox1.Size = new Size(402, 39);
-            cuiTextBox1.TabIndex = 3;
-            cuiTextBox1.TextOffset = new Size(20, 0);
-            cuiTextBox1.UnderlinedStyle = true;
+            TxtUsuario.Anchor = AnchorStyles.None;
+            TxtUsuario.BackgroundColor = Color.White;
+            TxtUsuario.Content = "";
+            TxtUsuario.FocusBackgroundColor = Color.White;
+            TxtUsuario.FocusImageTint = Color.White;
+            TxtUsuario.FocusOutlineColor = Color.FromArgb(255, 106, 0);
+            TxtUsuario.Font = new Font("Microsoft Sans Serif", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            TxtUsuario.ForeColor = Color.Gray;
+            TxtUsuario.Image = Properties.Resources.user;
+            TxtUsuario.ImageExpand = new Point(1, 1);
+            TxtUsuario.ImageOffset = new Point(0, 0);
+            TxtUsuario.Location = new Point(387, 287);
+            TxtUsuario.Margin = new Padding(4);
+            TxtUsuario.Multiline = false;
+            TxtUsuario.Name = "TxtUsuario";
+            TxtUsuario.NormalImageTint = Color.White;
+            TxtUsuario.OutlineColor = Color.FromArgb(128, 128, 128, 128);
+            TxtUsuario.Padding = new Padding(35, 12, 35, 0);
+            TxtUsuario.PasswordChar = false;
+            TxtUsuario.PlaceholderColor = SystemColors.ScrollBar;
+            TxtUsuario.PlaceholderText = "Usuario";
+            TxtUsuario.Rounding = new Padding(8);
+            TxtUsuario.Size = new Size(402, 39);
+            TxtUsuario.TabIndex = 3;
+            TxtUsuario.TextOffset = new Size(20, 0);
+            TxtUsuario.UnderlinedStyle = true;
+            TxtUsuario.ContentChanged += TxtUsuario_ContentChanged;
             // 
-            // cuiTextBox2
+            // TxtContraseña
             // 
-            cuiTextBox2.Anchor = AnchorStyles.None;
-            cuiTextBox2.BackgroundColor = Color.White;
-            cuiTextBox2.Content = "";
-            cuiTextBox2.FocusBackgroundColor = Color.White;
-            cuiTextBox2.FocusImageTint = Color.White;
-            cuiTextBox2.FocusOutlineColor = Color.FromArgb(255, 106, 0);
-            cuiTextBox2.Font = new Font("Microsoft Sans Serif", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cuiTextBox2.ForeColor = Color.Gray;
-            cuiTextBox2.Image = Properties.Resources.lock_keyhole;
-            cuiTextBox2.ImageExpand = new Point(0, 0);
-            cuiTextBox2.ImageOffset = new Point(0, 0);
-            cuiTextBox2.Location = new Point(387, 377);
-            cuiTextBox2.Margin = new Padding(4);
-            cuiTextBox2.Multiline = false;
-            cuiTextBox2.Name = "cuiTextBox2";
-            cuiTextBox2.NormalImageTint = Color.White;
-            cuiTextBox2.OutlineColor = Color.FromArgb(128, 128, 128, 128);
-            cuiTextBox2.Padding = new Padding(35, 12, 35, 0);
-            cuiTextBox2.PasswordChar = true;
-            cuiTextBox2.PlaceholderColor = SystemColors.WindowFrame;
-            cuiTextBox2.PlaceholderText = "**********";
-            cuiTextBox2.Rounding = new Padding(8);
-            cuiTextBox2.Size = new Size(402, 39);
-            cuiTextBox2.TabIndex = 4;
-            cuiTextBox2.TextOffset = new Size(20, 0);
-            cuiTextBox2.UnderlinedStyle = true;
+            TxtContraseña.Anchor = AnchorStyles.None;
+            TxtContraseña.BackgroundColor = Color.White;
+            TxtContraseña.Content = "";
+            TxtContraseña.FocusBackgroundColor = Color.White;
+            TxtContraseña.FocusImageTint = Color.White;
+            TxtContraseña.FocusOutlineColor = Color.FromArgb(255, 106, 0);
+            TxtContraseña.Font = new Font("Microsoft Sans Serif", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            TxtContraseña.ForeColor = Color.Gray;
+            TxtContraseña.Image = Properties.Resources.lock_keyhole;
+            TxtContraseña.ImageExpand = new Point(0, 0);
+            TxtContraseña.ImageOffset = new Point(0, 0);
+            TxtContraseña.Location = new Point(387, 377);
+            TxtContraseña.Margin = new Padding(4);
+            TxtContraseña.Multiline = false;
+            TxtContraseña.Name = "TxtContraseña";
+            TxtContraseña.NormalImageTint = Color.White;
+            TxtContraseña.OutlineColor = Color.FromArgb(128, 128, 128, 128);
+            TxtContraseña.Padding = new Padding(35, 12, 35, 0);
+            TxtContraseña.PasswordChar = true;
+            TxtContraseña.PlaceholderColor = SystemColors.WindowFrame;
+            TxtContraseña.PlaceholderText = "**********";
+            TxtContraseña.Rounding = new Padding(8);
+            TxtContraseña.Size = new Size(402, 39);
+            TxtContraseña.TabIndex = 4;
+            TxtContraseña.TextOffset = new Size(20, 0);
+            TxtContraseña.UnderlinedStyle = true;
+            TxtContraseña.ContentChanged += TxtContraseña_ContentChanged;
             // 
             // cuiLabel4
             // 
@@ -278,8 +280,8 @@
             Controls.Add(cuiLabel6);
             Controls.Add(cuiLabel5);
             Controls.Add(cuiLabel4);
-            Controls.Add(cuiTextBox2);
-            Controls.Add(cuiTextBox1);
+            Controls.Add(TxtContraseña);
+            Controls.Add(TxtUsuario);
             Controls.Add(btnLogin);
             Controls.Add(cuiLabel2);
             Controls.Add(cuiLabel1);
@@ -298,8 +300,8 @@
         private CuoreUI.Controls.cuiLabel cuiLabel1;
         private CuoreUI.Controls.cuiLabel cuiLabel2;
         private CuoreUI.Controls.cuiButton btnLogin;
-        private CuoreUI.Controls.cuiTextBox cuiTextBox1;
-        private CuoreUI.Controls.cuiTextBox cuiTextBox2;
+        private CuoreUI.Controls.cuiTextBox TxtUsuario;
+        private CuoreUI.Controls.cuiTextBox TxtContraseña;
         private CuoreUI.Controls.cuiLabel cuiLabel4;
         private CuoreUI.Controls.cuiLabel cuiLabel5;
         private CuoreUI.Controls.cuiLabel cuiLabel6;
