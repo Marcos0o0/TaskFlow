@@ -34,24 +34,24 @@
             label2 = new Label();
             label1 = new Label();
             lblUsuario = new CuoreUI.Controls.cuiLabel();
-            lblCerrarSesion = new CuoreUI.Controls.cuiLabel();
             panelMenu = new CuoreUI.Controls.cuiPanel();
             btnReports = new CuoreUI.Controls.cuiButton();
             btnProjects = new CuoreUI.Controls.cuiButton();
             btnTask = new CuoreUI.Controls.cuiButton();
             btnDashboard = new CuoreUI.Controls.cuiButton();
             panelContent = new CuoreUI.Controls.cuiPanel();
+            BtnCerrarSesion = new CuoreUI.Controls.cuiButton();
             panelHeader.SuspendLayout();
             panelMenu.SuspendLayout();
             SuspendLayout();
             // 
             // panelHeader
             // 
+            panelHeader.Controls.Add(BtnCerrarSesion);
             panelHeader.Controls.Add(cuiPictureBox1);
             panelHeader.Controls.Add(label2);
             panelHeader.Controls.Add(label1);
             panelHeader.Controls.Add(lblUsuario);
-            panelHeader.Controls.Add(lblCerrarSesion);
             panelHeader.Dock = DockStyle.Top;
             panelHeader.Location = new Point(0, 0);
             panelHeader.Name = "panelHeader";
@@ -120,21 +120,6 @@
             lblUsuario.TabIndex = 10;
             lblUsuario.VerticalAlignment = StringAlignment.Near;
             lblUsuario.Load += lblUsuario_Load;
-            // 
-            // lblCerrarSesion
-            // 
-            lblCerrarSesion.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblCerrarSesion.BackColor = Color.Transparent;
-            lblCerrarSesion.Content = "Cerrar\\ Sesión";
-            lblCerrarSesion.Cursor = Cursors.Hand;
-            lblCerrarSesion.Font = new Font("Segoe UI", 12F);
-            lblCerrarSesion.HorizontalAlignment = StringAlignment.Center;
-            lblCerrarSesion.Location = new Point(1026, 39);
-            lblCerrarSesion.Margin = new Padding(4, 3, 4, 3);
-            lblCerrarSesion.Name = "lblCerrarSesion";
-            lblCerrarSesion.Size = new Size(122, 24);
-            lblCerrarSesion.TabIndex = 9;
-            lblCerrarSesion.VerticalAlignment = StringAlignment.Near;
             // 
             // panelMenu
             // 
@@ -320,6 +305,44 @@
             panelContent.Size = new Size(991, 611);
             panelContent.TabIndex = 2;
             // 
+            // BtnCerrarSesion
+            // 
+            BtnCerrarSesion.CheckButton = false;
+            BtnCerrarSesion.Checked = false;
+            BtnCerrarSesion.CheckedBackground = Color.FromArgb(255, 106, 0);
+            BtnCerrarSesion.CheckedForeColor = Color.White;
+            BtnCerrarSesion.CheckedImageTint = Color.White;
+            BtnCerrarSesion.CheckedOutline = Color.FromArgb(255, 106, 0);
+            BtnCerrarSesion.Content = "Cerrar Sesión";
+            BtnCerrarSesion.DialogResult = DialogResult.None;
+            BtnCerrarSesion.Font = new Font("Microsoft Sans Serif", 9.75F);
+            BtnCerrarSesion.ForeColor = Color.Black;
+            BtnCerrarSesion.HoverBackground = Color.White;
+            BtnCerrarSesion.HoverForeColor = Color.Black;
+            BtnCerrarSesion.HoverImageTint = Color.White;
+            BtnCerrarSesion.HoverOutline = Color.FromArgb(32, 128, 128, 128);
+            BtnCerrarSesion.Image = null;
+            BtnCerrarSesion.ImageAutoCenter = true;
+            BtnCerrarSesion.ImageExpand = new Point(0, 0);
+            BtnCerrarSesion.ImageOffset = new Point(0, 0);
+            BtnCerrarSesion.Location = new Point(1012, 33);
+            BtnCerrarSesion.Name = "BtnCerrarSesion";
+            BtnCerrarSesion.NormalBackground = Color.White;
+            BtnCerrarSesion.NormalForeColor = Color.Black;
+            BtnCerrarSesion.NormalImageTint = Color.White;
+            BtnCerrarSesion.NormalOutline = Color.FromArgb(64, 128, 128, 128);
+            BtnCerrarSesion.OutlineThickness = 1F;
+            BtnCerrarSesion.PressedBackground = Color.WhiteSmoke;
+            BtnCerrarSesion.PressedForeColor = Color.FromArgb(32, 32, 32);
+            BtnCerrarSesion.PressedImageTint = Color.White;
+            BtnCerrarSesion.PressedOutline = Color.FromArgb(64, 128, 128, 128);
+            BtnCerrarSesion.Rounding = new Padding(8);
+            BtnCerrarSesion.Size = new Size(153, 34);
+            BtnCerrarSesion.TabIndex = 14;
+            BtnCerrarSesion.TextAlignment = StringAlignment.Center;
+            BtnCerrarSesion.TextOffset = new Point(0, 0);
+            BtnCerrarSesion.Click += BtnCerrarSesion_Click;
+            // 
             // Manager
             // 
             AutoScaleMode = AutoScaleMode.None;
@@ -344,7 +367,6 @@
         private CuoreUI.Controls.cuiPanel panelHeader;
         private CuoreUI.Controls.cuiPanel panelMenu;
         private CuoreUI.Controls.cuiPanel panelContent;
-        private CuoreUI.Controls.cuiLabel lblCerrarSesion;
         private CuoreUI.Controls.cuiLabel lblUsuario;
         private CuoreUI.Controls.cuiButton btnDashboard;
         private CuoreUI.Controls.cuiButton btnProjects;
@@ -353,5 +375,6 @@
         private Label label1;
         private Label label2;
         private CuoreUI.Controls.cuiPictureBox cuiPictureBox1;
+        private CuoreUI.Controls.cuiButton BtnCerrarSesion;
     }
 }

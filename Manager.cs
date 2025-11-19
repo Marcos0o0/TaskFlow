@@ -14,6 +14,8 @@ namespace TaskFlow
 {
     public partial class Manager : Form
     {
+        private int IdUsuario;
+
         // Lista de todos los botones del navbar
         private List<CuoreUI.Controls.cuiButton> navButtons = new List<CuoreUI.Controls.cuiButton>();
 
@@ -29,9 +31,15 @@ namespace TaskFlow
         // Diccionario para guardar los iconos originales de cada botón
         private Dictionary<CuoreUI.Controls.cuiButton, Image> iconosOriginales = new Dictionary<CuoreUI.Controls.cuiButton, Image>();
 
-        public Manager()
+        public Manager(int Usuario)
         {
             InitializeComponent();
+
+            // ✅ CORRECCIÓN: Guardar el IdUsuario del parámetro
+            IdUsuario = Usuario;
+
+            // ✅ OPCIÓN ADICIONAL: También guardarlo en UserSession para uso global
+            UserSession.IdUsuario = Usuario;
 
             // Agregar todos los botones del navbar a la lista
             navButtons.Add(btnDashboard);
@@ -223,6 +231,96 @@ namespace TaskFlow
 
         private void cuiLabel1_Load(object sender, EventArgs e)
         {
+        }
+
+        // ✅ MÉTODO ADICIONAL: Para obtener el IdUsuario desde otros lugares
+        public int ObtenerIdUsuario()
+        {
+            return IdUsuario;
+        }
+
+        // ✅ NUEVO: Funcionalidad de cerrar sesión
+        private void BtnCerrarSesion_Click(object sender, EventArgs e)
+        {
+            // Confirmar que el usuario desea cerrar sesión
+            DialogResult resultado = MessageBox.Show(
+                "¿Estás seguro de que deseas cerrar sesión?",
+                "Cerrar Sesión",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (resultado == DialogResult.Yes)
+            {
+                CerrarSesion();
+            }
+        }
+
+        /// <summary>
+        /// Método para cerrar sesión y volver al login
+        /// </summary>
+        private void CerrarSesion()
+        {
+            try
+            {
+                // 1. Limpiar la sesión del usuario
+                UserSession.Logout();
+
+                // 2. Opcional: Mostrar mensaje de despedida
+                MessageBox.Show(
+                    "Has cerrado sesión correctamente.",
+                    "TaskFlow",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
+                // 3. Cerrar el formulario Manager
+                this.Hide();
+
+                // 4. Mostrar el formulario de Login
+                Login loginForm = new Login();
+                loginForm.ShowDialog();
+
+                // 5. Cerrar completamente el formulario Manager después de que se cierre el Login
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Error al cerrar sesión: {ex.Message}",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+        /// <summary>
+        /// ✅ OPCIONAL: Sobrescribir el evento FormClosing para limpiar sesión al cerrar la ventana
+        /// </summary>
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            // Si se cierra la ventana directamente (X), preguntar si desea cerrar sesión
+            if (e.CloseReason == CloseReason.UserClosing && UserSession.IsLoggedIn)
+            {
+                DialogResult resultado = MessageBox.Show(
+                    "¿Deseas cerrar la aplicación? Esto cerrará tu sesión.",
+                    "Confirmar Salida",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+
+                if (resultado == DialogResult.No)
+                {
+                    e.Cancel = true; // Cancelar el cierre
+                    return;
+                }
+
+                // Si confirma, cerrar sesión
+                UserSession.Logout();
+            }
+
+            base.OnFormClosing(e);
         }
     }
 }

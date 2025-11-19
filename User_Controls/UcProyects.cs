@@ -59,12 +59,21 @@ namespace TaskFlow.User_Controls
         {
             flowLayoutPanel1.Controls.Clear();
 
+            // ✅ VALIDACIÓN: Verificar que haya usuario autenticado
+            if (!UserSession.IsLoggedIn)
+            {
+                MessageBox.Show("No hay sesión activa. Por favor, inicia sesión nuevamente.",
+                    "Error de Sesión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
                 {
                     conn.Open();
 
+                    // ✅ MODIFICADO: Agregado filtro WHERE p.IdUsuario = @idUsuario
                     string query = @"
                         SELECT 
                             p.IdProyecto,
@@ -75,12 +84,15 @@ namespace TaskFlow.User_Controls
                             SUM(CASE WHEN t.Completada = 1 THEN 1 ELSE 0 END) as TareasCompletadas
                         FROM Proyectos p
                         LEFT JOIN Tareas t ON p.IdProyecto = t.IdProyecto
-                        WHERE p.Activo = 1
+                        WHERE p.Activo = 1 AND p.IdUsuario = @idUsuario
                         GROUP BY p.IdProyecto, p.Nombre, p.Color, p.FechaCreacion
                         ORDER BY p.FechaCreacion DESC";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
+                        // ✅ AGREGADO: Parámetro del usuario autenticado
+                        cmd.Parameters.AddWithValue("@idUsuario", UserSession.IdUsuario);
+
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
                             bool hayProyectos = false;
@@ -153,7 +165,7 @@ namespace TaskFlow.User_Controls
         {
             Panel tarjeta = new Panel
             {
-                Width = 450,  // Ajustado para formulario de 991px
+                Width = 450,
                 Height = 140,
                 BackColor = Color.White,
                 Margin = new Padding(0, 0, 20, 20),
@@ -196,7 +208,7 @@ namespace TaskFlow.User_Controls
                 ForeColor = Color.FromArgb(17, 24, 39),
                 Location = new Point(85, 20),
                 AutoSize = true,
-                MaximumSize = new Size(280, 0)  // Ajustado para el nuevo ancho
+                MaximumSize = new Size(280, 0)
             };
 
             Label lblTareas = new Label
@@ -212,7 +224,7 @@ namespace TaskFlow.User_Controls
             {
                 Width = 30,
                 Height = 30,
-                Location = new Point(370, 20),  // Ajustado
+                Location = new Point(370, 20),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.Transparent,
                 Cursor = Cursors.Hand,
@@ -228,7 +240,7 @@ namespace TaskFlow.User_Controls
             {
                 Width = 30,
                 Height = 30,
-                Location = new Point(405, 20),  // Ajustado
+                Location = new Point(405, 20),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.Transparent,
                 Cursor = Cursors.Hand,
@@ -254,13 +266,13 @@ namespace TaskFlow.User_Controls
                 Text = $"{progreso}%",
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(17, 24, 39),
-                Location = new Point(405, 80),  // Ajustado
+                Location = new Point(405, 80),
                 AutoSize = true
             };
 
             Panel barraFondo = new Panel
             {
-                Width = 410,  // Ajustado para el nuevo ancho
+                Width = 410,
                 Height = 8,
                 BackColor = Color.FromArgb(229, 231, 235),
                 Location = new Point(20, 105)
@@ -268,7 +280,7 @@ namespace TaskFlow.User_Controls
 
             Panel barraProgreso = new Panel
             {
-                Width = (int)(410 * progreso / 100.0),  // Ajustado
+                Width = (int)(410 * progreso / 100.0),
                 Height = 8,
                 BackColor = colorBarra,
                 Location = new Point(0, 0)
@@ -289,7 +301,7 @@ namespace TaskFlow.User_Controls
                 Text = $"{pendientes} pendientes",
                 Font = new Font("Segoe UI", 8F, FontStyle.Regular),
                 ForeColor = Color.FromArgb(107, 114, 128),
-                Location = new Point(345, 118),  // Ajustado
+                Location = new Point(345, 118),
                 AutoSize = true
             };
 
@@ -346,8 +358,25 @@ namespace TaskFlow.User_Controls
                 using (SqlConnection conn = new SqlConnection(connectionString))
                 {
                     conn.Open();
-                    string query = "UPDATE Proyectos SET Activo = 0 WHERE IdProyecto = @IdProyecto";
 
+                    // ✅ SEGURIDAD ADICIONAL: Verificar que el proyecto pertenece al usuario
+                    string queryVerificar = "SELECT COUNT(*) FROM Proyectos WHERE IdProyecto = @IdProyecto AND IdUsuario = @IdUsuario";
+                    using (SqlCommand cmdVerificar = new SqlCommand(queryVerificar, conn))
+                    {
+                        cmdVerificar.Parameters.AddWithValue("@IdProyecto", idProyecto);
+                        cmdVerificar.Parameters.AddWithValue("@IdUsuario", UserSession.IdUsuario);
+
+                        int count = (int)cmdVerificar.ExecuteScalar();
+                        if (count == 0)
+                        {
+                            MessageBox.Show("No tienes permisos para eliminar este proyecto.",
+                                "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+                    }
+
+                    // Proceder con la eliminación
+                    string query = "UPDATE Proyectos SET Activo = 0 WHERE IdProyecto = @IdProyecto";
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@IdProyecto", idProyecto);

@@ -365,9 +365,10 @@ namespace TaskFlow.App_Code
 
         // ===== MÉTODOS PARA CONECTAR CON BASE DE DATOS =====
 
-        // Cargar tareas desde SQL Server
-        public static void CargarTareasDesdeDB(DataGridView dgv, string connectionString)
+        // ✅ MODIFICADO: Cargar tareas desde SQL Server filtradas por usuario
+        public static void CargarTareasDesdeDB(DataGridView dgv, string connectionString, int idUsuario)
         {
+            // ✅ AGREGADO: Filtro WHERE p.IdUsuario = @IdUsuario
             string query = @"
                 SELECT 
                     t.IdTarea,
@@ -379,7 +380,7 @@ namespace TaskFlow.App_Code
                     t.FechaLimite
                 FROM Tareas t
                 INNER JOIN Proyectos p ON t.IdProyecto = p.IdProyecto
-                WHERE t.Completada = 0
+                WHERE t.Completada = 0 AND p.IdUsuario = @IdUsuario
                 ORDER BY 
                     CASE t.Prioridad 
                         WHEN 'Alta' THEN 1 
@@ -393,6 +394,9 @@ namespace TaskFlow.App_Code
                 using (SqlConnection conn = new SqlConnection(connectionString))
                 {
                     SqlCommand cmd = new SqlCommand(query, conn);
+                    // ✅ AGREGADO: Parámetro del usuario autenticado
+                    cmd.Parameters.AddWithValue("@IdUsuario", idUsuario);
+
                     conn.Open();
                     SqlDataReader reader = cmd.ExecuteReader();
 
